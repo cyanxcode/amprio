@@ -13,7 +13,7 @@ const ProductList = ({ category }: Props) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: [category],
     queryFn: async () => {
-      const { data } = await getAllProducts(category.replace("Smart ", ""));
+      const { data } = await getAllProducts(category);
       const newData = data.products.edges.filter((product: any) => {
         return product.node.productType === category;
       });
